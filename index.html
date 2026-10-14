@@ -125,8 +125,13 @@ ul{margin:0;padding:0;list-style:none}
 .h2{font-size:clamp(1.9rem,4.4vw,3rem);letter-spacing:-.01em;max-width:18ch}
 .lede{font-size:1.15rem;color:var(--muted);max-width:56ch;margin-top:.9rem}
 .sec.dark .lede{color:#cfc6f2}
-.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--photo-position,center)}
 [data-photo]{position:relative;overflow:hidden}
+.hero [data-photo="hero"]{aspect-ratio:4/5;--photo-position:center 40%}
+[data-photo="music"]{--photo-position:center 40%}
+[data-photo="sport"]{--photo-position:center 75%}
+[data-photo="playtime"]{--photo-position:center 70%}
+[data-photo="gate"]{--photo-position:center 72%}
 
 /* ---------- Buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:.85rem 1.4rem;border-radius:999px;border:2px solid var(--edge);
@@ -224,6 +229,10 @@ h1{font-size:clamp(2.6rem,7.4vw,4.7rem);letter-spacing:-.015em;line-height:.98}
 .about-grid{display:grid;gap:3rem;margin-top:2.2rem}
 @media (min-width:920px){.about-grid{grid-template-columns:1.1fr .9fr;gap:4rem}}
 .welcome p{max-width:58ch}
+.proprietress{margin:0;aspect-ratio:4/3;border:2px solid var(--edge);border-radius:18px;background:var(--soft);box-shadow:6px 6px 0 var(--edge);--photo-position:center 42%}
+.proprietress figcaption{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;width:max-content;max-width:calc(100% - 24px);padding:.55rem .85rem;border:2px solid var(--edge);border-radius:12px;background:var(--card);color:var(--head)}
+.proprietress figcaption b{display:block;font:800 1.1rem/1.2 var(--f-display)}
+.proprietress figcaption span{display:block;color:var(--muted);font-size:.9rem}
 .sig{display:flex;align-items:center;gap:.9rem;margin-top:1.4rem}
 .sig .av{width:54px;height:54px;border-radius:50%;background:var(--violet);color:#fff;display:grid;place-items:center;font:800 1.2rem var(--f-display);border:2px solid var(--edge)}
 .sig b{display:block;font-family:var(--f-display);font-size:1.15rem;color:var(--head)}
@@ -237,9 +246,9 @@ h1{font-size:clamp(2.6rem,7.4vw,4.7rem);letter-spacing:-.015em;line-height:.98}
 .cards3{display:grid;gap:1.4rem;align-content:start}
 .index{position:relative;background:var(--card);border:2px solid var(--edge);border-radius:14px;padding:1.3rem 1.4rem 1.3rem 1.6rem;box-shadow:6px 6px 0 var(--edge);
   background-image:repeating-linear-gradient(to bottom,transparent 0 27px,var(--rule) 27px 28px);background-position:0 44px}
-.index:nth-child(1){transform:rotate(-1.2deg)}
-.index:nth-child(2){transform:rotate(1deg);margin-left:1.4rem}
-.index:nth-child(3){transform:rotate(-.6deg)}
+.index:nth-of-type(1){transform:rotate(-1.2deg)}
+.index:nth-of-type(2){transform:rotate(1deg);margin-left:1.4rem}
+.index:nth-of-type(3){transform:rotate(-.6deg)}
 .index h3{font-size:1.3rem;background:var(--card);display:inline-block;padding-right:.6rem}
 .index p{margin:.6rem 0 0;line-height:28px}
 .index .pin{position:absolute;right:16px;top:-9px;width:18px;height:18px;border-radius:50%;background:var(--coral);border:2px solid var(--edge)}
@@ -319,9 +328,9 @@ h1{font-size:clamp(2.6rem,7.4vw,4.7rem);letter-spacing:-.015em;line-height:.98}
 .tile .cap span{display:block;font-size:.82rem;color:var(--muted);line-height:1.25;margin-top:2px}
 @media (min-width:860px){
   .bento{grid-template-columns:repeat(4,1fr);grid-auto-rows:170px}
-  .t1{grid-area:1/1/3/3}.t2{grid-area:1/3/2/4}.t3{grid-area:1/4/3/5}.t4{grid-area:2/3/3/4}
-  .t5{grid-area:3/1/4/3}.t6{grid-area:3/3/4/4}.t7{grid-area:3/4/4/5}
   .tile.w2,.tile.big{grid-column:auto;grid-row:auto}
+  .tile.t1{grid-area:1/1/3/3}.t2{grid-area:1/3/2/4}.t3{grid-area:1/4/3/5}.t4{grid-area:2/3/3/4}
+  .tile.t5{grid-area:3/1/4/3}.t6{grid-area:3/3/4/4}.t7{grid-area:3/4/4/5}
 }
 
 /* ---------- Admissions ---------- */
@@ -487,7 +496,7 @@ footer.site .brand b{color:#fff}footer.site .brand small{color:#bfb5ea}
     <div class="book-wrap">
       <div class="book">
         <div class="stamp"><div>Since<span>2011</span></div></div>
-        <div class="scene" data-photo="hero" data-alt="Pupils at Peniel Children Academy">
+        <div class="scene" data-photo="hero" data-alt="The Peniel Children Academy school building and front gate in Kubwa, Abuja">
           <svg viewBox="0 0 560 460" role="img" aria-label="Illustration of the Peniel school building with four pupils at the front gate">
             <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fdcff"/><stop offset="1" stop-color="#e6f7ff"/></linearGradient></defs>
             <rect width="560" height="460" fill="url(#sky)"/>
@@ -577,6 +586,7 @@ footer.site .brand b{color:#fff}footer.site .brand small{color:#bfb5ea}
         <div class="history"><p><b>How Peniel grew.</b> It began in 2011 as Peniel Children Play Centre, starting with early years and growing to include Pre School, Primary and Secondary education.</p></div>
       </div>
       <div class="cards3">
+        <figure class="proprietress" data-photo="proprietress" data-alt="Mrs. Ojo Jumoke Rose, Proprietress of Peniel Children Academy"><figcaption><b>Mrs. Ojo Jumoke Rose</b><span>Proprietress</span></figcaption></figure>
         <div class="index"><span class="pin"></span><h3>Our vision</h3><p>To create an effective community private school that produces very high levels of pupils/students achievement and improving the community in which we operate.</p></div>
         <div class="index"><span class="pin"></span><h3>Our mission</h3><p>To provide a safe and joyous learning friendly environment for developing children with active and creative minds, stressing the total development of every child.</p></div>
         <div class="index"><span class="pin"></span><h3>Our policies</h3><p>Clear, caring guidelines on safety, behaviour, anti-bullying and inclusion keep Peniel respectful for every family.</p></div>
@@ -668,13 +678,13 @@ footer.site .brand b{color:#fff}footer.site .brand small{color:#bfb5ea}
     <h2 class="h2">Life beyond the classroom</h2>
     <p class="lede">Clubs, sports and outings build teamwork, confidence and friendships that last.</p>
     <div class="bento">
-      <figure class="tile big t1" style="--c:#ff6f59;margin:0" data-photo="art" data-alt="Pupils enjoying an art class"><svg class="art" viewBox="0 0 64 64" style="color:#fff"><use href="#i-palette"/></svg><figcaption class="cap"><b>Art and creativity</b><span>Painting, crafts and making things</span></figcaption></figure>
-      <figure class="tile t2" style="--c:#4cc3f5;--fg:#241454;margin:0" data-photo="music" data-alt="Pupils making music"><svg class="art" viewBox="0 0 64 64" style="color:#241454;width:34%"><use href="#i-music"/></svg><figcaption class="cap"><b>Music</b></figcaption></figure>
-      <figure class="tile t3" style="--c:#12804e;margin:0" data-photo="sport" data-alt="Pupils playing sports"><svg class="art" viewBox="0 0 64 64" style="color:#fff;right:12%;top:38%;width:64%"><use href="#i-ball"/></svg><figcaption class="cap"><b>Sports and play</b><span>Teamwork on the field</span></figcaption></figure>
-      <figure class="tile t4" style="--c:#5b3fd6;margin:0" data-photo="science" data-alt="Pupils doing a science activity"><svg class="art" viewBox="0 0 64 64" style="color:#ffc533;width:34%"><use href="#i-flask"/></svg><figcaption class="cap"><b>Science</b></figcaption></figure>
-      <figure class="tile w2 t5" style="--c:#ffc533;--fg:#241454;margin:0" data-photo="reading" data-alt="Pupils reading in the library"><svg class="art" viewBox="0 0 64 64" style="color:#241454;width:22%;right:8%"><use href="#i-book"/></svg><figcaption class="cap"><b>Reading and the library</b><span>Stories, research and quiet corners</span></figcaption></figure>
-      <figure class="tile t6" style="--c:#ff8fb1;--fg:#241454;margin:0" data-photo="outing" data-alt="Pupils on a school outing"><svg class="art" viewBox="0 0 64 64" style="color:#241454;width:38%"><use href="#i-bus"/></svg><figcaption class="cap"><b>Outings</b></figcaption></figure>
-      <figure class="tile t7" style="--c:#16a394;margin:0" data-photo="coding" data-alt="Pupils learning to code"><svg class="art" viewBox="0 0 64 64" style="color:#fff;width:34%"><use href="#i-laptop"/></svg><figcaption class="cap"><b>Coding</b></figcaption></figure>
+      <figure class="tile big t1" style="--c:#ff6f59;margin:0" data-photo="art" data-alt="Pupils writing in a Peniel Children Academy classroom"><svg class="art" viewBox="0 0 64 64" style="color:#fff"><use href="#i-palette"/></svg><figcaption class="cap"><b>In the classroom</b><span>Learning, writing and growing together</span></figcaption></figure>
+      <figure class="tile t2" style="--c:#4cc3f5;--fg:#241454;margin:0" data-photo="music" data-alt="Peniel Children Academy pupils playing a keyboard and an acoustic guitar"><svg class="art" viewBox="0 0 64 64" style="color:#241454;width:34%"><use href="#i-music"/></svg><figcaption class="cap"><b>Music</b></figcaption></figure>
+      <figure class="tile t3" style="--c:#12804e;margin:0" data-photo="sport" data-alt="Peniel Children Academy pupils taking part in a group sports activity outdoors"><svg class="art" viewBox="0 0 64 64" style="color:#fff;right:12%;top:38%;width:64%"><use href="#i-ball"/></svg><figcaption class="cap"><b>Sports</b></figcaption></figure>
+      <figure class="tile t4" style="--c:#5b3fd6;margin:0" data-photo="science" data-alt="Science equipment in the Peniel Children Academy laboratory"><svg class="art" viewBox="0 0 64 64" style="color:#ffc533;width:34%"><use href="#i-flask"/></svg><figcaption class="cap"><b>Science</b></figcaption></figure>
+      <figure class="tile w2 t5" style="--c:#ffc533;--fg:#241454;margin:0" data-photo="reading" data-alt="Pupils learning with their books in a Peniel Children Academy classroom"><svg class="art" viewBox="0 0 64 64" style="color:#241454;width:22%;right:8%"><use href="#i-book"/></svg><figcaption class="cap"><b>Reading and learning</b><span>Books, classwork and curious minds</span></figcaption></figure>
+      <figure class="tile t6" style="--c:#ff8fb1;--fg:#241454;margin:0" data-photo="playtime" data-alt="Young Peniel Children Academy pupils playing together outdoors"><svg class="art" viewBox="0 0 64 64" style="color:#241454;width:38%"><use href="#i-teddy"/></svg><figcaption class="cap"><b>Playtime</b></figcaption></figure>
+      <figure class="tile t7" style="--c:#16a394;margin:0" data-photo="coding" data-alt="Computers and keyboards in the Peniel Children Academy computer lab"><svg class="art" viewBox="0 0 64 64" style="color:#fff;width:34%"><use href="#i-laptop"/></svg><figcaption class="cap"><b>Coding</b></figcaption></figure>
     </div>
   </div>
 </section>
@@ -799,17 +809,18 @@ footer.site .brand b{color:#fff}footer.site .brand small{color:#bfb5ea}
   var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 
 /* Real photos: add URLs here (hosted with the school's own site) and they replace the illustrations.
-      Keys: hero, art, music, sport, science, reading, outing, coding, gate.  Example: {hero:'photos/pupils.jpg'} */
+      Keys: hero, proprietress, art, music, sport, science, reading, playtime, coding, gate.  Example: {hero:'photos/pupils.jpg'} */
   var PHOTOS={
-    hero:'images/proprietress.jpg',
+    hero:'images/playground.jpg',
+    proprietress:'images/proprietress.jpg',
     art:'images/classroom1.jpg',
-    music:'images/classroom2.jpg',
-    sport:'images/playground.jpg',
+    music:'images/music.jpg',
+    sport:'images/sports.jpg',
     science:'images/science-lab.jpg',
-    reading:'images/library.jpg',
-    outing:'images/classroom1.jpg',
+    reading:'images/classroom2.jpg',
+    playtime:'images/library.jpg',
     coding:'images/computer-lab.jpg',
-    gate:'images/proprietress.jpg'
+    gate:'images/playground.jpg'
   };
   $$('[data-photo]').forEach(function(el){
     var url=PHOTOS[el.getAttribute('data-photo')]; if(!url) return;
